@@ -308,24 +308,5 @@ if (year) {
 
 }
 
-// AUTHENTICATION CHECK
 
-async function checkUserAccess() {
-    const {
-        data: { session },
-        error
-    } = await supabase.auth.getSession();
-
-    if (error) {
-        console.error("Authentication error:", error);
-        window.location.replace("login.html");
-        return;
-    }
-
-    if (!session) {
-        window.location.replace("register.html");
-    }
-}
-
-checkUserAccess();
 
